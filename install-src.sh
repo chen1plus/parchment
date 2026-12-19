@@ -4,7 +4,7 @@
 # @meta binname install.sh
 
 # @option --path=`default_path` Installation path, default to the path shown in `typst info`
-# @option --ref=tags/v0.1.0     Download reference from GitHub
+# @option --ref=tags/v0.2.0     Download reference from GitHub
 
 function default_path {
   typst info 2>&1 | tr -d '\r' |

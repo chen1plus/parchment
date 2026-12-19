@@ -4,7 +4,7 @@
 # @meta binname install.sh
 
 # @option --path=`default_path` Installation path, default to the path shown in `typst info`
-# @option --ref=tags/v0.1.0     Download reference from GitHub
+# @option --ref=tags/v0.2.0     Download reference from GitHub
 
 function default_path {
   typst info 2>&1 | tr -d '\r' |
@@ -111,7 +111,7 @@ Usage: install.sh [OPTIONS]
 
 Options:
       --path <PATH>  Installation path, default to the path shown in `typst info`
-      --ref <REF>    Download reference from GitHub [default: tags/v0.1.0]
+      --ref <REF>    Download reference from GitHub [default: tags/v0.2.0]
   -h, --help         Print help
   -V, --version      Print version
 EOF
@@ -173,7 +173,7 @@ _argc_parse() {
         argc_path="$(default_path)"
     fi
     if [[ -z "${argc_ref+x}" ]]; then
-        argc_ref=tags/v0.1.0
+        argc_ref=tags/v0.2.0
     fi
     _argc_tools=(curl tar typst)
     if [[ -n "${_argc_action:-}" ]]; then
