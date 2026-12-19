@@ -7,7 +7,7 @@ A collection of Typst templates designed for English and Traditional Chinese
 Install this collection as local Typst packages with one command:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/chen1plus/parchment/main/install.sh | bash
+curl -fsSL https://go.ajarment.com/gh/parchment/install.sh | bash
 ```
 
 ### Development
