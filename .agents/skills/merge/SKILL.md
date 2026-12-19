@@ -71,31 +71,41 @@ On conflicts:
 After rebasing, confirm `origin/main` is an ancestor of `HEAD` and
 `origin/main..HEAD` has no merge commits.
 
-## 3. Recompile and commit the example PDFs
+## 3. Recompile outdated example PDFs
 
-From the project root, confirm `typst --version` matches `[package].compiler` in
-`jotting/typst.toml`. If missing or different, stop and report; do not install
-anything or change project settings.
+Typst output is not reproducible, so always recompiling would churn binaries in
+history. Rebuild a PDF only if its inputs differ from the commit that last touched
+it. The inputs are its own `.typ` file plus the shared `jotting/lib.typ`,
+`jotting/template/`, `jotting/images/`, and `jotting/typst.toml`. From the project
+root:
+
+```sh
+src="jotting/lib.typ jotting/template jotting/images jotting/typst.toml"
+for f in example example-en; do
+  git diff --quiet $(git log -1 --format=%h -- jotting/$f.pdf) -- jotting/$f.typ $src \
+    && echo "up to date: jotting/$f.pdf" || echo "outdated: jotting/$f.pdf"
+done
+```
+
+If both are up to date, skip this step. Otherwise confirm `typst --version` matches
+`[package].compiler` in `jotting/typst.toml` (`0.15.1`); if missing or different,
+stop and report without installing anything or changing project settings. Then:
 
 ```sh
 typst compile --root . jotting/example.typ jotting/example.pdf
 typst compile --root . jotting/example-en.typ jotting/example-en.pdf
 ```
 
-`jotting/typst.toml` declares compiler `0.15.1`; inputs are
-`jotting/example.typ` and `jotting/example-en.typ`, outputs the tracked
-`jotting/example.pdf` and `jotting/example-en.pdf`.
-
-Both compilations must succeed; if either fails, do not commit PDFs or push. Stage
-any PDF that changed and commit it with this request's source changes; skip the
-commit if nothing changed. Afterwards confirm the working tree holds only the
-original unrelated changes.
+Recompile only the outdated PDFs, and both compilations must succeed; if one fails,
+do not commit PDFs or push. Stage only the recompiled PDFs and commit them with
+this request's source changes, then confirm the working tree holds only the original
+unrelated changes.
 
 ## 4. Push and verify
 
 Run `git fetch origin` again; if `origin/main` moved, rebase, resolve conflicts,
-recompile and commit the PDFs, and re-check the history. Then record the latest
-`origin/main` and push normally:
+re-run the outdated check, commit any rebuilt PDFs, and re-check the history. Then
+record the latest `origin/main` and push normally:
 
 ```sh
 git push origin HEAD:main
@@ -104,9 +114,10 @@ git push origin HEAD:main
 Never use `--force`, `--force-with-lease`, a `+` refspec, or any other bypass. Do
 not create a PR.
 
-- If rejected because the remote moved, re-fetch, rebase, recompile, commit, and
-  verify again. If rejections persist, authentication fails, or a conflict is
-  unclear, stop and report; never force-push.
+- If rejected because the remote moved, re-fetch, rebase, re-run the outdated
+  check, commit any rebuilt PDFs, and verify again. If rejections persist,
+  authentication fails, or a conflict is unclear, stop and report; never
+  force-push.
 - After a successful push, run `git ls-remote origin refs/heads/main` and confirm
   the remote `main` equals the pushed local `HEAD`.
 - Confirm the pre-push remote `main` is an ancestor of the new remote `main`, with
@@ -114,6 +125,7 @@ not create a PR.
 - Do not clean up or commit the preserved unrelated work.
 
 The merge is complete only when the remote `main` points at linear history
-containing this change and the recompiled PDFs. Report the pushed commit, updated
-PDFs, and verification results. If a blocker stopped the merge, state clearly that
-nothing was merged, what the blocker is, and what state was preserved.
+containing this change and any PDFs recompiled for it. Report the pushed commit,
+which PDFs were recompiled (if any), and the verification results. If a blocker
+stopped the merge, state clearly that nothing was merged, what the blocker is, and
+what state was preserved.
