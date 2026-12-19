@@ -3,7 +3,7 @@
 // equations, merged table cells, multi-panel figures, raster images, code blocks,
 // footnotes, quotations, callouts, and the page-number switch.
 
-#import "lib.typ": jotting
+#import "lib.typ": jotting, palette
 
 #show: jotting.with(
   title: [Determination of Trace Iron in Groundwater by 1,10-Phenanthroline Spectrophotometry: Calibration, Interference, and Uncertainty],
@@ -19,22 +19,7 @@
 // Keep units such as mg/L from breaking at the end of a line
 #show "mg/L": box
 
-// Document-level extension: a quotation with a thin rule and a visible source
-#show quote: it => block(
-  width: 100%,
-  above: 1.4em,
-  below: 1.4em,
-  inset: (left: 14pt, right: 4pt),
-  stroke: (left: 1pt + luma(150)),
-)[
-  #it.body
-  #if it.attribution != none [
-    #v(.4em)
-    #text(size: .9em, fill: luma(90))[—#it.attribution]
-  ]
-]
-
-// Document-level extension: a light-grey callout box
+// Document-level extension: a callout box with a slate-blue left rule
 #let note(body) = block(
   body,
   width: 100%,
@@ -42,7 +27,8 @@
   below: 1.4em,
   inset: (x: 12pt, y: 9pt),
   radius: 2pt,
-  fill: luma(245),
+  fill: palette.note-bg,
+  stroke: (left: 3pt + palette.note-rule),
 )
 
 = Purpose
@@ -107,7 +93,7 @@ Reduction and colour development take place in the same volumetric flask, which 
 + Spike another 25 mL portion with 2.00 mg/L iron standard for a recovery test (S-03).
 
 #note[
-  *Note*　Samples whose absorbance exceeds 1.2 must be diluted before reading. Record the dilution factor, and keep the diluted concentration in the middle of the calibration range so that regression error is not amplified.
+  #text(fill: palette.note-ink, weight: "bold")[Note]　Samples whose absorbance exceeds 1.2 must be diluted before reading. Record the dilution factor, and keep the diluted concentration in the middle of the calibration range so that regression error is not amplified.
 ]
 
 #quote(attribution: [APHA, *Standard Methods for the Examination of Water and Wastewater*, 24th ed., Method 3500-Fe B])[
@@ -148,21 +134,22 @@ where $c$ is in mg/L. The fitted line and the residuals are shown in @fig:calib:
     align: (center, center, center, center),
     inset: (x: 6pt, y: 4pt),
     stroke: none,
-    table.hline(stroke: 1pt),
+    fill: (x, y) => if y == 0 { palette.table-head } else if calc.even(y) { palette.table-zebra },
+    table.hline(stroke: 1pt + palette.rule-strong),
     table.header(
       [*Concentration $c$ (mg/L)*],
       [*Mean absorbance $A$*],
       [*Standard deviation*],
       [*Relative standard deviation (%)*],
     ),
-    table.hline(stroke: 0.5pt),
+    table.hline(stroke: 0.5pt + palette.rule-strong),
     [0], [0.002], [0.000], [0.0],
     [1.0], [0.203], [0.001], [0.5],
     [2.0], [0.405], [0.001], [0.2],
     [4.0], [0.809], [0.002], [0.2],
     [6.0], [1.210], [0.002], [0.2],
     [8.0], [1.611], [0.003], [0.2],
-    table.hline(stroke: 1pt),
+    table.hline(stroke: 1pt + palette.rule-strong),
   ),
   caption: [Absorbance of the iron standards ($lambda = 510$ nm, $b = 1.0$ cm, $n = 3$).],
   kind: table,
@@ -200,7 +187,8 @@ Multiplying by the dilution factor gives 3.79 mg/L, with a standard deviation of
     align: (center, left, center, center, center),
     inset: (x: 6pt, y: 4pt),
     stroke: none,
-    table.hline(stroke: 1pt),
+    fill: (x, y) => if y < 2 { palette.table-head } else if calc.even(y) { palette.table-zebra },
+    table.hline(stroke: 1pt + palette.rule-strong),
     table.header(
       table.cell(colspan: 2)[*Sample and treatment*],
       table.cell(colspan: 3)[*Measurement ($n = 3$)*],
@@ -212,11 +200,11 @@ Multiplying by the dilution factor gives 3.79 mg/L, with a standard deviation of
       [*Absorbance $A$*],
       [*Concentration $c$ (mg/L)*],
     ),
-    table.hline(stroke: 0.5pt),
+    table.hline(stroke: 0.5pt + palette.rule-strong),
     [S-01], [Filtered (0.45 μm), unspiked], [2×], [$0.384 plus.minus 0.006$], [$3.79 plus.minus 0.06$],
     [S-02], [Unfiltered, settled for 30 min], [2×], [$0.391 plus.minus 0.011$], [$3.86 plus.minus 0.11$],
     [S-03], [Filtered, spiked with 2.00 mg/L], [2×], [$0.586 plus.minus 0.007$], [$5.80 plus.minus 0.07$],
-    table.hline(stroke: 1pt),
+    table.hline(stroke: 1pt + palette.rule-strong),
   ),
   caption: [Measurements of the groundwater samples and the spike recovery test.],
   kind: table,
@@ -286,7 +274,7 @@ print(f"c(sample)  = {2 * c_diluted:.2f} mg/L")
 
 #heading(numbering: none)[Appendix B　Using the template]
 
-The template consists of three files: `lib.typ` defines fonts, sizes, and layout; `example.typ` and `example-en.typ` are the Chinese and English examples. Images live in `images/` and are referenced by relative path, for example `image("images/spectrum-en.svg")`. Compile with
+The template has three files: `lib.typ` defines fonts, sizes, colors, and layout; `example.typ` and `example-en.typ` are the Chinese and English examples. Images live in `images/` and are referenced by relative path, for example `image("images/spectrum-en.svg")`. Compile with
 
 ```bash
 typst compile example-en.typ

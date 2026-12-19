@@ -2,7 +2,7 @@
 // 示範範本在長標題、多層標題、巢狀清單、方程式編號、合併儲存格、
 // 多面板圖片、光柵圖片、程式碼區塊、註腳、引文、提示方塊與頁碼下的表現。
 
-#import "lib.typ": jotting
+#import "lib.typ": jotting, palette
 
 #show: jotting.with(
   // `box` 讓「地下水中」不被拆行；CJK 文字預設可在任何字元間換行
@@ -19,22 +19,7 @@
 // 讓 mg/L 這類單位不在行末被拆開
 #show "mg/L": box
 
-// 文件層級的延伸樣式：左側細線的引文，並顯示出處
-#show quote: it => block(
-  width: 100%,
-  above: 1.4em,
-  below: 1.4em,
-  inset: (left: 14pt, right: 4pt),
-  stroke: (left: 1pt + luma(150)),
-)[
-  #it.body
-  #if it.attribution != none [
-    #v(.4em)
-    #text(size: .9em, fill: luma(90))[——#it.attribution]
-  ]
-]
-
-// 文件層級的延伸樣式：淺灰底的提示方塊
+// 文件層級的延伸樣式：左側藍灰細線的提示方塊
 #let note(body) = block(
   body,
   width: 100%,
@@ -42,7 +27,8 @@
   below: 1.4em,
   inset: (x: 12pt, y: 9pt),
   radius: 2pt,
-  fill: luma(245),
+  fill: palette.note-bg,
+  stroke: (left: 3pt + palette.note-rule),
 )
 
 = 實驗目的
@@ -107,7 +93,7 @@ $ 4 "Fe"^(3+) + 2 "NH"_2"OH" -> 4 "Fe"^(2+) + "N"_2"O" + "H"_2"O" + 4 "H"^+ $ <e
 + 另取 25 mL 濾液加入 2.00 mg/L 鐵標準品，作為加標回收試驗（S-03）。
 
 #note[
-  *注意*　吸光度超過 1.2 的樣品應先稀釋再測；稀釋倍率須計入結果，且稀釋後的濃度仍應落於檢量線中段，以免迴歸誤差被放大。
+  #text(fill: palette.note-ink, weight: "bold")[注意]　吸光度超過 1.2 的樣品應先稀釋再測；稀釋倍率須計入結果，且稀釋後的濃度仍應落於檢量線中段，以免迴歸誤差被放大。
 ]
 
 #quote(attribution: [APHA, *Standard Methods for the Examination of Water and Wastewater*, 24th ed., Method 3500-Fe B])[
@@ -148,21 +134,22 @@ $ A = 0.2012 c + 0.0025, quad R^2 = 0.9999 $ <eq:fit>
     align: (center, center, center, center),
     inset: (x: 6pt, y: 4pt),
     stroke: none,
-    table.hline(stroke: 1pt),
+    fill: (x, y) => if y == 0 { palette.table-head } else if calc.even(y) { palette.table-zebra },
+    table.hline(stroke: 1pt + palette.rule-strong),
     table.header(
       [*濃度 $c$（mg/L）*],
       [*平均吸光度 $A$*],
       [*標準差*],
       [*相對標準差（%）*],
     ),
-    table.hline(stroke: 0.5pt),
+    table.hline(stroke: 0.5pt + palette.rule-strong),
     [0], [0.002], [0.000], [0.0],
     [1.0], [0.203], [0.001], [0.5],
     [2.0], [0.405], [0.001], [0.2],
     [4.0], [0.809], [0.002], [0.2],
     [6.0], [1.210], [0.002], [0.2],
     [8.0], [1.611], [0.003], [0.2],
-    table.hline(stroke: 1pt),
+    table.hline(stroke: 1pt + palette.rule-strong),
   ),
   caption: [鐵標準溶液之吸光度（$lambda = 510$ nm，$b = 1.0$ cm，$n = 3$）。],
   kind: table,
@@ -200,7 +187,8 @@ $ c_"樣品" = (0.384 - 0.0025) / 0.2012 = 1.90 "mg/L", $
     align: (center, left, center, center, center),
     inset: (x: 6pt, y: 4pt),
     stroke: none,
-    table.hline(stroke: 1pt),
+    fill: (x, y) => if y < 2 { palette.table-head } else if calc.even(y) { palette.table-zebra },
+    table.hline(stroke: 1pt + palette.rule-strong),
     table.header(
       table.cell(colspan: 2)[*樣品與前處理*],
       table.cell(colspan: 3)[*測量結果（$n = 3$）*],
@@ -212,11 +200,11 @@ $ c_"樣品" = (0.384 - 0.0025) / 0.2012 = 1.90 "mg/L", $
       [*吸光度 $A$*],
       [*濃度 $c$（mg/L）*],
     ),
-    table.hline(stroke: 0.5pt),
+    table.hline(stroke: 0.5pt + palette.rule-strong),
     [S-01], [0.45 μm 過濾，未加標], [2×], [$0.384 plus.minus 0.006$], [$3.79 plus.minus 0.06$],
     [S-02], [未過濾，靜置 30 分鐘], [2×], [$0.391 plus.minus 0.011$], [$3.86 plus.minus 0.11$],
     [S-03], [0.45 μm 過濾，加標 2.00 mg/L], [2×], [$0.586 plus.minus 0.007$], [$5.80 plus.minus 0.07$],
-    table.hline(stroke: 1pt),
+    table.hline(stroke: 1pt + palette.rule-strong),
   ),
   caption: [地下水樣品之測量結果與加標回收試驗。],
   kind: table,
@@ -290,7 +278,7 @@ print(f"c(sample)  = {2 * c_diluted:.2f} mg/L")
 
 #heading(numbering: none)[附錄 B　範本用法]
 
-範本由三支檔案組成：`lib.typ` 定義字型、字級與版面，`example.typ` 與 `example-en.typ` 分別為中、英文範例。圖片置於 `images/` 目錄，以相對路徑引用，例如 #box[`image("images/spectrum-zh.svg")`]，圖說寫在 `caption:` 中。編譯指令為
+範本由三支檔案組成：`lib.typ` 定義字型、字級、配色與版面，`example.typ` 與 `example-en.typ` 分別為中、英文範例。圖片置於 `images/` 目錄，以相對路徑引用，例如 #box[`image("images/spectrum-zh.svg")`]，圖說寫在 `caption:` 中。編譯指令為
 
 ```bash
 typst compile example.typ
