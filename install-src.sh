@@ -4,7 +4,7 @@
 # @meta binname install.sh
 
 # @option --path=`default_path` Installation path, default to the path shown in `typst info`
-# @option --ref=main            Download reference from GitHub
+# @option --ref=tags/v0.1.0     Download reference from GitHub
 
 function default_path {
   typst info 2>&1 | tr -d '\r' |
@@ -31,7 +31,7 @@ trap 'exit 143' TERM
 
 function fetch_source {
   local archive=$source_path/parchment.tar.gz
-  local url=https://github.com/chen1plus/parchment/archive/refs/heads/${argc_ref}.tar.gz
+  local url=https://github.com/chen1plus/parchment/archive/refs/${argc_ref}.tar.gz
 
   echo "Downloading $url"
   curl -fsSL "$url" >"$archive"

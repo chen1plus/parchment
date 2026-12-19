@@ -4,7 +4,7 @@
 # @meta binname install.sh
 
 # @option --path=`default_path` Installation path, default to the path shown in `typst info`
-# @option --ref=main            Download reference from GitHub
+# @option --ref=tags/v0.1.0     Download reference from GitHub
 
 function default_path {
   typst info 2>&1 | tr -d '\r' |
@@ -31,7 +31,7 @@ trap 'exit 143' TERM
 
 function fetch_source {
   local archive=$source_path/parchment.tar.gz
-  local url=https://github.com/chen1plus/parchment/archive/refs/heads/${argc_ref}.tar.gz
+  local url=https://github.com/chen1plus/parchment/archive/refs/${argc_ref}.tar.gz
 
   echo "Downloading $url"
   curl -fsSL "$url" >"$archive"
@@ -107,11 +107,11 @@ _argc_usage() {
     cat <<-'EOF'
 Install the Parchment Typst templates as local packages
 
-USAGE: install.sh [OPTIONS]
+Usage: install.sh [OPTIONS]
 
-OPTIONS:
+Options:
       --path <PATH>  Installation path, default to the path shown in `typst info`
-      --ref <REF>    Download reference from GitHub [default: main]
+      --ref <REF>    Download reference from GitHub [default: tags/v0.1.0]
   -h, --help         Print help
   -V, --version      Print version
 EOF
@@ -130,10 +130,10 @@ _argc_parse() {
         _argc_item="${argc__args[_argc_index]}"
         _argc_key="${_argc_item%%=*}"
         case "$_argc_key" in
-        --help | -help | -h)
+        "--help" | "-help" | "-h")
             _argc_usage
             ;;
-        --version | -version | -V)
+        "--version" | "-version" | "-V")
             _argc_version
             ;;
         --)
@@ -142,19 +142,19 @@ _argc_parse() {
             _argc_index=$_argc_len
             break
             ;;
-        --path)
+        "--path")
             _argc_take_args "--path <PATH>" 1 1 "-" ""
             _argc_index=$((_argc_index + _argc_take_args_len + 1))
-            if [[ -z "${argc_path:-}" ]]; then
+            if [[ -z "${argc_path+x}" ]]; then
                 argc_path="${_argc_take_args_values[0]:-}"
             else
                 _argc_die "error: the argument \`--path\` cannot be used multiple times"
             fi
             ;;
-        --ref)
+        "--ref")
             _argc_take_args "--ref <REF>" 1 1 "-" ""
             _argc_index=$((_argc_index + _argc_take_args_len + 1))
-            if [[ -z "${argc_ref:-}" ]]; then
+            if [[ -z "${argc_ref+x}" ]]; then
                 argc_ref="${_argc_take_args_values[0]:-}"
             else
                 _argc_die "error: the argument \`--ref\` cannot be used multiple times"
@@ -169,11 +169,11 @@ _argc_parse() {
             ;;
         esac
     done
-    if [[ -z "${argc_path:-}" ]]; then
+    if [[ -z "${argc_path+x}" ]]; then
         argc_path="$(default_path)"
     fi
-    if [[ -z "${argc_ref:-}" ]]; then
-        argc_ref=main
+    if [[ -z "${argc_ref+x}" ]]; then
+        argc_ref=tags/v0.1.0
     fi
     _argc_tools=(curl tar typst)
     if [[ -n "${_argc_action:-}" ]]; then
@@ -195,7 +195,7 @@ _argc_take_args() {
     fi
     local _argc_take_index=$((_argc_index + 1)) _argc_take_value
     if [[ "$_argc_item" == *=* ]]; then
-        _argc_take_args_values=("${_argc_item##*=}")
+        _argc_take_args_values=("${_argc_item#*=}")
     else
         while [[ $_argc_take_index -lt $_argc_len ]]; do
             _argc_take_value="${argc__args[_argc_take_index]}"
