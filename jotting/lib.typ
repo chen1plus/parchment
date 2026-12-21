@@ -1,25 +1,20 @@
 #import "@preview/codly:2.0.0" as codly
 
-// Kami palette, grouped into canvas, colors, and neutrals.
 #let palette = (
-  // Page backgrounds and surfaces
-  canvas: (
-    pages: rgb("#f5f4ed"), // parchment
-    surfaces: rgb("#faf9f5"), // ivory
-    inline: rgb("#f0eee6"), // inline-code-bg
-  ),
-  // Brand accent
   colors: (
-    ink: rgb("#1B365D"), // brand: headings, links, accents
-    tag: rgb("#e4ecf5"), // tag-bg
+    ink: rgb("#1B365D"),
+    tag: rgb("#e4ecf5"),
   ),
-  // Warm grays, borders, and hairlines
+  canvas: (
+    pages: rgb("#f5f4ed"),
+    surfaces: rgb("#faf9f5"),
+  ),
   neutrals: (
-    black: rgb("#141413"), // near-black: body text and titles
-    dark: rgb("#3d3d3a"), // dark-warm: subheadings, inline code
-    olive: rgb("#504e49"), // quotes
-    stone: rgb("#6b6a64"), // muted text, captions, footers
-    border: rgb("#e8e6dc"), // primary rules and borders
+    black: rgb("#141413"),
+    dark: rgb("#3d3d3a"),
+    olive: rgb("#504e49"),
+    stone: rgb("#6b6a64"),
+    border: rgb("#e8e6dc"),
   ),
 )
 
@@ -92,7 +87,7 @@
   // Inline code: warm beige chip with sepia text (outset paints the chip
   // without adding to the line width or height)
   show raw.where(block: false): it => box(
-    fill: palette.canvas.inline,
+    fill: palette.canvas.pages.darken(4%),
     outset: (x: 1.5pt, y: 1.5pt),
     radius: 1.5pt,
     text(fill: palette.neutrals.dark, it),
