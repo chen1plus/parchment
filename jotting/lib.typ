@@ -1,33 +1,32 @@
 #import "@preview/codly:2.0.0" as codly
 
-// Newsprint palette: warm paper and ink, softened with a hint of blue-green.
-// A 75/25 blend that leans toward the warm sepia-and-brick Newsprint look,
-// keeping steel-blue, sage, and olive accents for the cooler notes.
+// Kami palette: parchment paper, ivory surfaces, near-black ink, and a single
+// navy brand accent, with warm olive and stone neutrals.
 #let palette = (
-  paper: rgb("#f2f2ef"),
-  ink: rgb("#292522"),
-  title: rgb("#352c29"),
-  heading: rgb("#735248"),
-  subheading: rgb("#463e38"),
-  accent: rgb("#835a50"),
-  link: rgb("#075784"),
-  muted: rgb("#6a6560"),
-  rule: rgb("#d4d2cb"),
-  rule-strong: rgb("#b3aca2"),
-  quote: rgb("#504b48"),
-  quote-rule: rgb("#b7aca3"),
-  code-bg: rgb("#ebe8e2"),
-  code-border: rgb("#c9c2b8"),
-  code-ink: rgb("#2a2421"),
-  code-muted: rgb("#6c615a"),
-  inline-bg: rgb("#e7e4df"),
-  inline-ink: rgb("#524a42"),
-  table-head: rgb("#e6e2dc"),
-  table-zebra: rgb("#efeee9"),
-  mark: rgb("#e2dbb4"),
-  note-bg: rgb("#eeece8"),
-  note-rule: rgb("#5d7e88"),
-  note-ink: rgb("#496e79"),
+  paper: rgb("#f5f4ed"),
+  ink: rgb("#141413"),
+  title: rgb("#141413"),
+  heading: rgb("#1B365D"),
+  subheading: rgb("#3d3d3a"),
+  accent: rgb("#1B365D"),
+  link: rgb("#1B365D"),
+  muted: rgb("#6b6a64"),
+  rule: rgb("#e8e6dc"),
+  rule-strong: rgb("#d8d5c8"),
+  quote: rgb("#504e49"),
+  quote-rule: rgb("#d8d5c8"),
+  code-bg: rgb("#faf9f5"),
+  code-border: rgb("#e8e6dc"),
+  code-ink: rgb("#141413"),
+  code-muted: rgb("#6b6a64"),
+  inline-bg: rgb("#f0eee6"),
+  inline-ink: rgb("#3d3d3a"),
+  table-head: rgb("#eef2f7"),
+  table-zebra: rgb("#faf9f5"),
+  mark: rgb("#e4ecf5"),
+  note-bg: rgb("#faf9f5"),
+  note-rule: rgb("#1B365D"),
+  note-ink: rgb("#1B365D"),
 )
 
 #let fonts = (
@@ -58,7 +57,7 @@
 // token types, these rules cover markup tags/attributes, decorators,
 // language variables, markup, and support classes/constants. Plain
 // identifiers keep the foreground color.
-#let newsprint-syntax(foreground, comment, keyword, string-color, constant, function-color, type-color) = {
+#let kami-syntax(foreground, comment, keyword, string-color, constant, function-color, type-color) = {
   let rule(scope, color) = (
     "<dict><key>scope</key><string>"
       + scope
@@ -100,17 +99,17 @@
   )
 }
 
-// Syntax colors for code blocks: clearly distinct hues -- violet keywords,
-// crimson strings, golden-olive constants, cerulean functions, and jade
+// Syntax colors for code blocks, built on Kami's palette: brand navy keywords,
+// rust strings, muted ochre constants, brand-light functions, and pine green
 // types. All token colors keep at least 4.5:1 contrast against `palette.code-bg`.
-#let code-theme = newsprint-syntax(
+#let code-theme = kami-syntax(
   palette.code-ink,
   palette.code-muted,
-  rgb("#7c3d92"), // keyword
-  rgb("#a83a3a"), // string
-  rgb("#855b00"), // constant
-  rgb("#0b658e"), // function
-  rgb("#1d7050"), // type
+  rgb("#1B365D"), // keyword
+  rgb("#8b4513"), // string
+  rgb("#7a5a00"), // constant
+  rgb("#2d5a8a"), // function
+  rgb("#2f5d44"), // type
 )
 
 #let jotting(
@@ -185,7 +184,7 @@
     text(fill: palette.inline-ink, it),
   )
 
-  // Code blocks: newsprint paper with muted earthy syntax colors
+  // Code blocks: ivory surface with muted Kami syntax colors
   set raw(theme: code-theme)
   show: codly.theme(
     "one-light",

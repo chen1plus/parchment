@@ -1,6 +1,6 @@
 # Jotting
 
-An A4 document template with no cover page, table of contents, or abstract; the document opens with a title, author, and date. It suits short reports and documents. Its colors follow a Typora Newsprint-inspired palette: warm paper and sepia ink with a subtle blue-green cast, plus muted terracotta, steel-blue, sage, and olive accents for headings, rules, links, quotes, callouts, code, and tables.
+An A4 document template with no cover page, table of contents, or abstract; the document opens with a title, author, and date. It suits short reports and documents. Its colors follow Kami's palette: parchment paper, ivory surfaces, near-black ink, and a single navy brand accent for headings, rules, links, callouts, and tables, with warm olive and stone neutrals for quotes, captions, and code.
 
 ## Parameters
 
@@ -32,16 +32,16 @@ Note that `lang` will adjust the leading and spacing.
 Fonts, font sizes, and colors are adjustable; edit these dictionaries at the top of `lib.typ`:
 
 ```typst
-// Newsprint-inspired colors; change any entry to retheme the document
+// Kami colors; change any entry to retheme the document
 #let palette = (
-  paper: rgb("#f2f2ef"),   // warm newsprint paper, faintly cool
-  ink: rgb("#292522"),     // body text
-  title: rgb("#352c29"),
-  heading: rgb("#735248"), // muted terracotta-brown, level-1 headings
-  subheading: rgb("#463e38"),
-  accent: rgb("#835a50"),  // title rule and other accents
-  link: rgb("#075784"),
-  // ...muted text, rules, quote, code, table, note, and highlight colors
+  paper: rgb("#f5f4ed"),   // parchment page
+  ink: rgb("#141413"),     // near-black body text
+  title: rgb("#141413"),
+  heading: rgb("#1B365D"), // brand navy, level-1 headings
+  subheading: rgb("#3d3d3a"),
+  accent: rgb("#1B365D"),  // title rule and other accents
+  link: rgb("#1B365D"),
+  // ...ivory code and table surfaces, stone muted text, olive quotes, and tag-blue notes
 )
 
 // Fonts

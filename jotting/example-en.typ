@@ -19,7 +19,7 @@
 // Keep units such as mg/L from breaking at the end of a line
 #show "mg/L": box
 
-// Document-level extension: a callout box with a slate-blue left rule
+// Document-level extension: a callout box with a navy left rule
 #let note(body) = block(
   body,
   width: 100%,
