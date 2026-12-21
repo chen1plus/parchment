@@ -1,6 +1,6 @@
 # Jotting
 
-An A4 document template with no cover page, table of contents, or abstract; the document opens with a title, author, and date. It suits short reports and documents. Its colors follow Kami's palette: parchment paper, ivory surfaces, near-black ink, and a single navy brand accent for headings, rules, links, callouts, and tables, with warm olive and stone neutrals for quotes, captions, and code.
+An A4 document template with no cover page, table of contents, or abstract; the document opens with a title, author, and date. It suits short reports and documents. Its colors follow [Kami's palette](https://github.com/tw93/kami).
 
 ## Parameters
 
@@ -29,55 +29,13 @@ Note that `lang` will adjust the leading and spacing.
 
 ## Customization
 
-Fonts, font sizes, and colors are adjustable; edit these dictionaries at the top of `lib.typ` (code blocks use `palette` colors with codly's one-light syntax theme):
+> [!NOTE]
+> Customization is not recommended. The template is tuned as a whole, so changing one value may unbalance the rest.
+
+To customize, edit these dictionaries at the top of `lib.typ`:
 
 ```typst
-// Kami colors, grouped by role; change any entry to retheme the document
-#let palette = (
-  // Page backgrounds and surfaces
-  canvas: (
-    pages: rgb("#f5f4ed"),        // parchment
-    surfaces: rgb("#faf9f5"),     // ivory: code blocks, table stripes, notes
-    inline: rgb("#f0eee6"),       // inline-code-bg
-  ),
-  // Brand accent
-  colors: (
-    ink: rgb("#1B365D"),          // brand: headings, links, accents
-    tag: rgb("#e4ecf5"),          // tag-bg: highlight
-  ),
-  // Warm grays, borders, and hairlines
-  neutrals: (
-    black: rgb("#141413"),        // near-black: body text and titles
-    dark: rgb("#3d3d3a"),         // dark-warm: subheadings, inline code
-    olive: rgb("#504e49"),        // quotes
-    stone: rgb("#6b6a64"),        // muted text, captions, footers
-    border: rgb("#e8e6dc"),       // primary rules and borders
-    line: rgb("#d8d5c8"),         // strongest hairline
-  ),
-)
-
-// Fonts
-#let fonts = (
-  body: ("Libertinus Serif", "Songti TC", "Noto Serif TC"),
-  head: ("SF Pro Text", "PingFang TC", "Noto Sans TC"),
-  title: ("SF Pro Display",),  // prepended to head where used
-)
-
-// Font sizes for title, headings, body text, and footer
-#let fsize = (title: 20pt, h1: 15pt, h2: 13pt, body: 12pt, footer: 9pt)
-```
-
-`palette` is also exported from `lib.typ`, so document-level components such as callout boxes can reuse its colors:
-
-```typst
-#import "lib.typ": palette
-
-#let note(body) = block(
-  body,
-  width: 100%,
-  inset: (x: 12pt, y: 9pt),
-  radius: 2pt,
-  fill: palette.canvas.surfaces,
-  stroke: (left: 3pt + palette.colors.ink),
-)
+#let fonts = (...)
+#let fsize = (...)
+#let palette = (...)
 ```
