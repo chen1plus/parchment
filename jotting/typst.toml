@@ -1,6 +1,6 @@
 [package]
 name = "jotting"
-version = "0.2.0"
+version = "0.3.0"
 description = "Clean A4 reports in English and Traditional Chinese"
 
 authors = ["Aaron Chen"]
