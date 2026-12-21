@@ -27,8 +27,8 @@
   below: 1.4em,
   inset: (x: 12pt, y: 9pt),
   radius: 2pt,
-  fill: palette.note-bg,
-  stroke: (left: 3pt + palette.note-rule),
+  fill: palette.canvas.surfaces,
+  stroke: (left: 3pt + palette.colors.ink),
 )
 
 = Purpose
@@ -93,7 +93,7 @@ Reduction and colour development take place in the same volumetric flask, which 
 + Spike another 25 mL portion with 2.00 mg/L iron standard for a recovery test (S-03).
 
 #note[
-  #text(fill: palette.note-ink, weight: "bold")[Note]　Samples whose absorbance exceeds 1.2 must be diluted before reading. Record the dilution factor, and keep the diluted concentration in the middle of the calibration range so that regression error is not amplified.
+  #text(fill: palette.colors.ink, weight: "bold")[Note]　Samples whose absorbance exceeds 1.2 must be diluted before reading. Record the dilution factor, and keep the diluted concentration in the middle of the calibration range so that regression error is not amplified.
 ]
 
 #quote(attribution: [APHA, *Standard Methods for the Examination of Water and Wastewater*, 24th ed., Method 3500-Fe B])[
@@ -134,22 +134,22 @@ where $c$ is in mg/L. The fitted line and the residuals are shown in @fig:calib:
     align: (center, center, center, center),
     inset: (x: 6pt, y: 4pt),
     stroke: none,
-    fill: (x, y) => if y == 0 { palette.table-head } else if calc.even(y) { palette.table-zebra },
-    table.hline(stroke: 1pt + palette.rule-strong),
+    fill: (x, y) => if y == 0 { palette.colors.tint } else if calc.even(y) { palette.canvas.surfaces },
+    table.hline(stroke: 1pt + palette.neutrals.line),
     table.header(
       [*Concentration $c$ (mg/L)*],
       [*Mean absorbance $A$*],
       [*Standard deviation*],
       [*Relative standard deviation (%)*],
     ),
-    table.hline(stroke: 0.5pt + palette.rule-strong),
+    table.hline(stroke: 0.5pt + palette.neutrals.line),
     [0], [0.002], [0.000], [0.0],
     [1.0], [0.203], [0.001], [0.5],
     [2.0], [0.405], [0.001], [0.2],
     [4.0], [0.809], [0.002], [0.2],
     [6.0], [1.210], [0.002], [0.2],
     [8.0], [1.611], [0.003], [0.2],
-    table.hline(stroke: 1pt + palette.rule-strong),
+    table.hline(stroke: 1pt + palette.neutrals.line),
   ),
   caption: [Absorbance of the iron standards ($lambda = 510$ nm, $b = 1.0$ cm, $n = 3$).],
   kind: table,
@@ -187,8 +187,8 @@ Multiplying by the dilution factor gives 3.79 mg/L, with a standard deviation of
     align: (center, left, center, center, center),
     inset: (x: 6pt, y: 4pt),
     stroke: none,
-    fill: (x, y) => if y < 2 { palette.table-head } else if calc.even(y) { palette.table-zebra },
-    table.hline(stroke: 1pt + palette.rule-strong),
+    fill: (x, y) => if y < 2 { palette.colors.tint } else if calc.even(y) { palette.canvas.surfaces },
+    table.hline(stroke: 1pt + palette.neutrals.line),
     table.header(
       table.cell(colspan: 2)[*Sample and treatment*],
       table.cell(colspan: 3)[*Measurement ($n = 3$)*],
@@ -200,11 +200,11 @@ Multiplying by the dilution factor gives 3.79 mg/L, with a standard deviation of
       [*Absorbance $A$*],
       [*Concentration $c$ (mg/L)*],
     ),
-    table.hline(stroke: 0.5pt + palette.rule-strong),
+    table.hline(stroke: 0.5pt + palette.neutrals.line),
     [S-01], [Filtered (0.45 μm), unspiked], [2×], [$0.384 plus.minus 0.006$], [$3.79 plus.minus 0.06$],
     [S-02], [Unfiltered, settled for 30 min], [2×], [$0.391 plus.minus 0.011$], [$3.86 plus.minus 0.11$],
     [S-03], [Filtered, spiked with 2.00 mg/L], [2×], [$0.586 plus.minus 0.007$], [$5.80 plus.minus 0.07$],
-    table.hline(stroke: 1pt + palette.rule-strong),
+    table.hline(stroke: 1pt + palette.neutrals.line),
   ),
   caption: [Measurements of the groundwater samples and the spike recovery test.],
   kind: table,

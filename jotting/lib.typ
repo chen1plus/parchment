@@ -1,32 +1,42 @@
 #import "@preview/codly:2.0.0" as codly
 
-// Kami palette: parchment paper, ivory surfaces, near-black ink, and a single
-// navy brand accent, with warm olive and stone neutrals.
+// Kami palette, grouped into canvas, colors, and neutrals.
 #let palette = (
-  paper: rgb("#f5f4ed"),
-  ink: rgb("#141413"),
-  title: rgb("#141413"),
-  heading: rgb("#1B365D"),
-  subheading: rgb("#3d3d3a"),
-  accent: rgb("#1B365D"),
-  link: rgb("#1B365D"),
-  muted: rgb("#6b6a64"),
-  rule: rgb("#e8e6dc"),
-  rule-strong: rgb("#d8d5c8"),
-  quote: rgb("#504e49"),
-  quote-rule: rgb("#d8d5c8"),
-  code-bg: rgb("#faf9f5"),
-  code-border: rgb("#e8e6dc"),
-  code-ink: rgb("#141413"),
-  code-muted: rgb("#6b6a64"),
-  inline-bg: rgb("#f0eee6"),
-  inline-ink: rgb("#3d3d3a"),
-  table-head: rgb("#eef2f7"),
-  table-zebra: rgb("#faf9f5"),
-  mark: rgb("#e4ecf5"),
-  note-bg: rgb("#faf9f5"),
-  note-rule: rgb("#1B365D"),
-  note-ink: rgb("#1B365D"),
+  // Page backgrounds and surfaces
+  canvas: (
+    pages: rgb("#f5f4ed"), // parchment
+    surfaces: rgb("#faf9f5"), // ivory
+    inline: rgb("#f0eee6"), // inline-code-bg
+  ),
+  // Brand accent, its tints, and the warm warning accent
+  colors: (
+    ink: rgb("#1B365D"), // brand: headings, links, accents
+    tag: rgb("#e4ecf5"), // tag-bg
+  ),
+  // Warm grays, borders, and hairlines
+  neutrals: (
+    black: rgb("#141413"), // near-black: body text and titles
+    dark: rgb("#3d3d3a"), // dark-warm: subheadings, inline code
+    olive: rgb("#504e49"), // quotes
+    stone: rgb("#6b6a64"), // muted text, captions, footers
+    border: rgb("#e8e6dc"), // primary rules and borders
+    line: rgb("#d8d5c8"), // strongest hairline
+  ),
+)
+
+// Colors for code blocks: surfaces and ink come from the palette above,
+// while the syntax hues stay here. All syntax colors keep at least 4.5:1
+// contrast against `code-palette.background`.
+#let code-palette = (
+  background: palette.canvas.surfaces,
+  border: palette.neutrals.border,
+  ink: palette.neutrals.black,
+  muted: palette.neutrals.stone, // comments
+  keyword: palette.colors.ink, // brand navy
+  string: rgb("#8b4513"), // warm brown
+  constant: rgb("#7a5a00"), // muted ochre
+  function: rgb("#2d5a8a"), // brand-light
+  type: rgb("#2f5d44"), // pine green
 )
 
 #let fonts = (
@@ -81,8 +91,7 @@
         string-color,
       )
       + rule(
-        "constant, support.constant, variable.other.constant, variable.constant, "
-          + "entity.other.attribute-name",
+        "constant, support.constant, variable.other.constant, variable.constant, " + "entity.other.attribute-name",
         constant,
       )
       + rule(
@@ -99,17 +108,15 @@
   )
 }
 
-// Syntax colors for code blocks, built on Kami's palette: brand navy keywords,
-// rust strings, muted ochre constants, brand-light functions, and pine green
-// types. All token colors keep at least 4.5:1 contrast against `palette.code-bg`.
+// TextMate theme built from code-palette for codly syntax highlighting.
 #let code-theme = kami-syntax(
-  palette.code-ink,
-  palette.code-muted,
-  rgb("#1B365D"), // keyword
-  rgb("#8b4513"), // string
-  rgb("#7a5a00"), // constant
-  rgb("#2d5a8a"), // function
-  rgb("#2f5d44"), // type
+  code-palette.ink,
+  code-palette.muted,
+  code-palette.keyword,
+  code-palette.string,
+  code-palette.constant,
+  code-palette.function,
+  code-palette.type,
 )
 
 #let jotting(
@@ -125,24 +132,24 @@
   set heading(numbering: "1.1")
 
   let footer = if pg-num {
-    set text(fill: palette.muted, font: fonts.head, size: fsize.footer)
+    set text(fill: palette.neutrals.stone, font: fonts.head, size: fsize.footer)
     context { align(center)[#counter(page).display()] }
   } else { none }
 
-  set text(lang: lang, region: "tw", fill: palette.ink)
+  set text(lang: lang, region: "tw", fill: palette.neutrals.black)
   set text(font: fonts.body, size: fsize.body)
   set text(bottom-edge: -.2em, top-edge: .8em)
-  set page(footer: footer, paper: "a4", fill: palette.paper)
+  set page(footer: footer, paper: "a4", fill: palette.canvas.pages)
 
   let leading = if lang == "en" { .5 } else { .6 } * fsize.body
   set par(leading: leading, justify: true, spacing: 2.5 * leading)
 
-  show heading: set text(font: fonts.head, weight: "bold", fill: palette.subheading)
+  show heading: set text(font: fonts.head, weight: "bold", fill: palette.neutrals.dark)
   show heading.where(level: 1): it => block(
     above: 1.5 * fsize.h1,
     below: 1.1 * leading,
     sticky: true,
-    text(size: fsize.h1, fill: palette.heading, it),
+    text(size: fsize.h1, fill: palette.colors.ink, it),
   )
   show heading.where(level: 2): it => block(
     above: 1.4 * fsize.h2,
@@ -151,48 +158,48 @@
     text(size: fsize.h2, it),
   )
 
-  show link: set text(fill: palette.link)
+  show link: set text(fill: palette.colors.ink)
 
   show quote: it => block(
     width: 100%,
     above: 1.4em,
     below: 1.4em,
     inset: (left: 14pt, right: 4pt),
-    stroke: (left: 2pt + palette.quote-rule),
+    stroke: (left: 2pt + palette.neutrals.line),
   )[
-    #set text(fill: palette.quote)
+    #set text(fill: palette.neutrals.olive)
     #it.body
     #if it.attribution != none [
       #v(.4em)
-      #text(size: .9em, fill: palette.muted)[—#it.attribution]
+      #text(size: .9em, fill: palette.neutrals.stone)[—#it.attribution]
     ]
   ]
 
   show figure: set text(size: .9em)
   show figure: set par(leading: .9 * leading, justify: false)
   show figure.where(kind: table): set figure.caption(position: top)
-  show figure.caption: set text(fill: palette.muted)
-  show footnote: set text(fill: palette.muted)
-  set highlight(fill: palette.mark)
+  show figure.caption: set text(fill: palette.neutrals.stone)
+  show footnote: set text(fill: palette.neutrals.stone)
+  set highlight(fill: palette.colors.tag)
 
   // Inline code: warm beige chip with sepia text (outset paints the chip
   // without adding to the line width or height)
   show raw.where(block: false): it => box(
-    fill: palette.inline-bg,
+    fill: palette.canvas.inline,
     outset: (x: 1.5pt, y: 1.5pt),
     radius: 1.5pt,
-    text(fill: palette.inline-ink, it),
+    text(fill: palette.neutrals.dark, it),
   )
 
   // Code blocks: ivory surface with muted Kami syntax colors
   set raw(theme: code-theme)
   show: codly.theme(
     "one-light",
-    foreground: palette.code-ink,
-    muted: palette.code-muted,
-    fill: palette.code-bg,
-    accent: palette.accent,
-    stroke: 0.5pt + palette.code-border,
+    foreground: code-palette.ink,
+    muted: code-palette.muted,
+    fill: code-palette.background,
+    accent: code-palette.keyword,
+    stroke: 0.5pt + code-palette.border,
     radius: 2pt,
     syntax: code-theme,
   )
@@ -201,7 +208,7 @@
   show raw.where(block: true): codly.new
 
   // Default table look; documents can still override with table.hline etc.
-  set table(inset: (x: 6pt, y: 4pt), stroke: 0.5pt + palette.rule)
+  set table(inset: (x: 6pt, y: 4pt), stroke: 0.5pt + palette.neutrals.border)
 
   // The title block
   block(above: 0pt, below: 0pt, width: 100%)[#{
@@ -212,15 +219,15 @@
         font: fonts.title + fonts.head,
         size: fsize.title,
         weight: "bold",
-        fill: palette.title,
+        fill: palette.neutrals.black,
       )
       title
     }]
 
-    block(above: 1.5 * leading, below: 0pt, rect(fill: palette.accent, height: 1pt, width: 100%))
+    block(above: 1.5 * leading, below: 0pt, rect(fill: palette.colors.ink, height: 1pt, width: 100%))
     block(above: 1.5 * leading, below: 0pt, width: 100%)[
-      #set text(fill: palette.muted)
-      #author #text(fill: palette.accent, weight: "bold")[·] #date
+      #set text(fill: palette.neutrals.stone)
+      #author #text(fill: palette.colors.ink, weight: "bold")[·] #date
     ]
     v(leading)
   }]

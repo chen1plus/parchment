@@ -27,8 +27,8 @@
   below: 1.4em,
   inset: (x: 12pt, y: 9pt),
   radius: 2pt,
-  fill: palette.note-bg,
-  stroke: (left: 3pt + palette.note-rule),
+  fill: palette.canvas.surfaces,
+  stroke: (left: 3pt + palette.colors.ink),
 )
 
 = 實驗目的
@@ -93,7 +93,7 @@ $ 4 "Fe"^(3+) + 2 "NH"_2"OH" -> 4 "Fe"^(2+) + "N"_2"O" + "H"_2"O" + 4 "H"^+ $ <e
 + 另取 25 mL 濾液加入 2.00 mg/L 鐵標準品，作為加標回收試驗（S-03）。
 
 #note[
-  #text(fill: palette.note-ink, weight: "bold")[注意]　吸光度超過 1.2 的樣品應先稀釋再測；稀釋倍率須計入結果，且稀釋後的濃度仍應落於檢量線中段，以免迴歸誤差被放大。
+  #text(fill: palette.colors.ink, weight: "bold")[注意]　吸光度超過 1.2 的樣品應先稀釋再測；稀釋倍率須計入結果，且稀釋後的濃度仍應落於檢量線中段，以免迴歸誤差被放大。
 ]
 
 #quote(attribution: [APHA, *Standard Methods for the Examination of Water and Wastewater*, 24th ed., Method 3500-Fe B])[
@@ -134,22 +134,22 @@ $ A = 0.2012 c + 0.0025, quad R^2 = 0.9999 $ <eq:fit>
     align: (center, center, center, center),
     inset: (x: 6pt, y: 4pt),
     stroke: none,
-    fill: (x, y) => if y == 0 { palette.table-head } else if calc.even(y) { palette.table-zebra },
-    table.hline(stroke: 1pt + palette.rule-strong),
+    fill: (x, y) => if y == 0 { palette.colors.tint } else if calc.even(y) { palette.canvas.surfaces },
+    table.hline(stroke: 1pt + palette.neutrals.line),
     table.header(
       [*濃度 $c$（mg/L）*],
       [*平均吸光度 $A$*],
       [*標準差*],
       [*相對標準差（%）*],
     ),
-    table.hline(stroke: 0.5pt + palette.rule-strong),
+    table.hline(stroke: 0.5pt + palette.neutrals.line),
     [0], [0.002], [0.000], [0.0],
     [1.0], [0.203], [0.001], [0.5],
     [2.0], [0.405], [0.001], [0.2],
     [4.0], [0.809], [0.002], [0.2],
     [6.0], [1.210], [0.002], [0.2],
     [8.0], [1.611], [0.003], [0.2],
-    table.hline(stroke: 1pt + palette.rule-strong),
+    table.hline(stroke: 1pt + palette.neutrals.line),
   ),
   caption: [鐵標準溶液之吸光度（$lambda = 510$ nm，$b = 1.0$ cm，$n = 3$）。],
   kind: table,
@@ -187,8 +187,8 @@ $ c_"樣品" = (0.384 - 0.0025) / 0.2012 = 1.90 "mg/L", $
     align: (center, left, center, center, center),
     inset: (x: 6pt, y: 4pt),
     stroke: none,
-    fill: (x, y) => if y < 2 { palette.table-head } else if calc.even(y) { palette.table-zebra },
-    table.hline(stroke: 1pt + palette.rule-strong),
+    fill: (x, y) => if y < 2 { palette.colors.tint } else if calc.even(y) { palette.canvas.surfaces },
+    table.hline(stroke: 1pt + palette.neutrals.line),
     table.header(
       table.cell(colspan: 2)[*樣品與前處理*],
       table.cell(colspan: 3)[*測量結果（$n = 3$）*],
@@ -200,11 +200,11 @@ $ c_"樣品" = (0.384 - 0.0025) / 0.2012 = 1.90 "mg/L", $
       [*吸光度 $A$*],
       [*濃度 $c$（mg/L）*],
     ),
-    table.hline(stroke: 0.5pt + palette.rule-strong),
+    table.hline(stroke: 0.5pt + palette.neutrals.line),
     [S-01], [0.45 μm 過濾，未加標], [2×], [$0.384 plus.minus 0.006$], [$3.79 plus.minus 0.06$],
     [S-02], [未過濾，靜置 30 分鐘], [2×], [$0.391 plus.minus 0.011$], [$3.86 plus.minus 0.11$],
     [S-03], [0.45 μm 過濾，加標 2.00 mg/L], [2×], [$0.586 plus.minus 0.007$], [$5.80 plus.minus 0.07$],
-    table.hline(stroke: 1pt + palette.rule-strong),
+    table.hline(stroke: 1pt + palette.neutrals.line),
   ),
   caption: [地下水樣品之測量結果與加標回收試驗。],
   kind: table,

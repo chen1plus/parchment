@@ -32,16 +32,44 @@ Note that `lang` will adjust the leading and spacing.
 Fonts, font sizes, and colors are adjustable; edit these dictionaries at the top of `lib.typ`:
 
 ```typst
-// Kami colors; change any entry to retheme the document
+// Kami colors, grouped by role; change any entry to retheme the document
 #let palette = (
-  paper: rgb("#f5f4ed"),   // parchment page
-  ink: rgb("#141413"),     // near-black body text
-  title: rgb("#141413"),
-  heading: rgb("#1B365D"), // brand navy, level-1 headings
-  subheading: rgb("#3d3d3a"),
-  accent: rgb("#1B365D"),  // title rule and other accents
-  link: rgb("#1B365D"),
-  // ...ivory code and table surfaces, stone muted text, olive quotes, and tag-blue notes
+  // Page backgrounds and surfaces
+  canvas: (
+    pages: rgb("#f5f4ed"),        // parchment
+    surfaces: rgb("#faf9f5"),     // ivory: code blocks, table stripes, notes
+    inline: rgb("#f0eee6"),       // inline-code-bg
+  ),
+  // Brand accent, its tints, and the warm warning accent
+  colors: (
+    ink: rgb("#1B365D"),          // brand: headings, links, accents
+    light-ink: rgb("#2d5a8a"),    // brand-light
+    tint: rgb("#eef2f7"),         // brand-tint: table header fill
+    tag: rgb("#e4ecf5"),          // tag-bg: highlight
+    warning: rgb("#8b4513"),      // breaking-fg
+  ),
+  // Warm grays, borders, and hairlines
+  neutrals: (
+    black: rgb("#141413"),        // near-black: body text and titles
+    dark: rgb("#3d3d3a"),         // dark-warm: subheadings, inline code
+    olive: rgb("#504e49"),        // quotes
+    stone: rgb("#6b6a64"),        // muted text, captions, footers
+    border: rgb("#e8e6dc"),       // primary rules and borders
+    line: rgb("#d8d5c8"),         // strongest hairline
+  ),
+)
+
+// Code block colors are kept separate; syntax hues are set here
+#let code-palette = (
+  background: palette.canvas.surfaces,
+  border: palette.neutrals.border,
+  ink: palette.neutrals.black,
+  muted: palette.neutrals.stone,      // comments
+  keyword: palette.colors.ink,
+  string: palette.colors.warning,
+  constant: rgb("#7a5a00"),
+  function: palette.colors.light-ink,
+  type: rgb("#2f5d44"),
 )
 
 // Fonts
@@ -55,7 +83,7 @@ Fonts, font sizes, and colors are adjustable; edit these dictionaries at the top
 #let fsize = (title: 20pt, h1: 15pt, h2: 13pt, body: 12pt, footer: 9pt)
 ```
 
-`palette` is also exported from `lib.typ`, so document-level components such as callout boxes can reuse its colors:
+`palette` and `code-palette` are also exported from `lib.typ`, so document-level components such as callout boxes can reuse their colors:
 
 ```typst
 #import "lib.typ": palette
@@ -65,7 +93,7 @@ Fonts, font sizes, and colors are adjustable; edit these dictionaries at the top
   width: 100%,
   inset: (x: 12pt, y: 9pt),
   radius: 2pt,
-  fill: palette.note-bg,
-  stroke: (left: 3pt + palette.note-rule),
+  fill: palette.canvas.surfaces,
+  stroke: (left: 3pt + palette.colors.ink),
 )
 ```
