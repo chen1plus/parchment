@@ -134,7 +134,7 @@ $ A = 0.2012 c + 0.0025, quad R^2 = 0.9999 $ <eq:fit>
     align: (center, center, center, center),
     inset: (x: 6pt, y: 4pt),
     stroke: none,
-    fill: (x, y) => if y == 0 { palette.colors.tint } else if calc.even(y) { palette.canvas.surfaces },
+    fill: (x, y) => if y == 0 { palette.canvas.inline } else if calc.even(y) { palette.canvas.surfaces },
     table.hline(stroke: 1pt + palette.neutrals.line),
     table.header(
       [*濃度 $c$（mg/L）*],
@@ -187,7 +187,7 @@ $ c_"樣品" = (0.384 - 0.0025) / 0.2012 = 1.90 "mg/L", $
     align: (center, left, center, center, center),
     inset: (x: 6pt, y: 4pt),
     stroke: none,
-    fill: (x, y) => if y < 2 { palette.colors.tint } else if calc.even(y) { palette.canvas.surfaces },
+    fill: (x, y) => if y < 2 { palette.canvas.inline } else if calc.even(y) { palette.canvas.surfaces },
     table.hline(stroke: 1pt + palette.neutrals.line),
     table.header(
       table.cell(colspan: 2)[*樣品與前處理*],

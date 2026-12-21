@@ -29,7 +29,7 @@ Note that `lang` will adjust the leading and spacing.
 
 ## Customization
 
-Fonts, font sizes, and colors are adjustable; edit these dictionaries at the top of `lib.typ`:
+Fonts, font sizes, and colors are adjustable; edit these dictionaries at the top of `lib.typ` (code blocks use `palette` colors with codly's one-light syntax theme):
 
 ```typst
 // Kami colors, grouped by role; change any entry to retheme the document
@@ -40,13 +40,10 @@ Fonts, font sizes, and colors are adjustable; edit these dictionaries at the top
     surfaces: rgb("#faf9f5"),     // ivory: code blocks, table stripes, notes
     inline: rgb("#f0eee6"),       // inline-code-bg
   ),
-  // Brand accent, its tints, and the warm warning accent
+  // Brand accent
   colors: (
     ink: rgb("#1B365D"),          // brand: headings, links, accents
-    light-ink: rgb("#2d5a8a"),    // brand-light
-    tint: rgb("#eef2f7"),         // brand-tint: table header fill
     tag: rgb("#e4ecf5"),          // tag-bg: highlight
-    warning: rgb("#8b4513"),      // breaking-fg
   ),
   // Warm grays, borders, and hairlines
   neutrals: (
@@ -57,19 +54,6 @@ Fonts, font sizes, and colors are adjustable; edit these dictionaries at the top
     border: rgb("#e8e6dc"),       // primary rules and borders
     line: rgb("#d8d5c8"),         // strongest hairline
   ),
-)
-
-// Code block colors are kept separate; syntax hues are set here
-#let code-palette = (
-  background: palette.canvas.surfaces,
-  border: palette.neutrals.border,
-  ink: palette.neutrals.black,
-  muted: palette.neutrals.stone,      // comments
-  keyword: palette.colors.ink,
-  string: palette.colors.warning,
-  constant: rgb("#7a5a00"),
-  function: palette.colors.light-ink,
-  type: rgb("#2f5d44"),
 )
 
 // Fonts
@@ -83,7 +67,7 @@ Fonts, font sizes, and colors are adjustable; edit these dictionaries at the top
 #let fsize = (title: 20pt, h1: 15pt, h2: 13pt, body: 12pt, footer: 9pt)
 ```
 
-`palette` and `code-palette` are also exported from `lib.typ`, so document-level components such as callout boxes can reuse their colors:
+`palette` is also exported from `lib.typ`, so document-level components such as callout boxes can reuse its colors:
 
 ```typst
 #import "lib.typ": palette

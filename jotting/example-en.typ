@@ -134,7 +134,7 @@ where $c$ is in mg/L. The fitted line and the residuals are shown in @fig:calib:
     align: (center, center, center, center),
     inset: (x: 6pt, y: 4pt),
     stroke: none,
-    fill: (x, y) => if y == 0 { palette.colors.tint } else if calc.even(y) { palette.canvas.surfaces },
+    fill: (x, y) => if y == 0 { palette.canvas.inline } else if calc.even(y) { palette.canvas.surfaces },
     table.hline(stroke: 1pt + palette.neutrals.line),
     table.header(
       [*Concentration $c$ (mg/L)*],
@@ -187,7 +187,7 @@ Multiplying by the dilution factor gives 3.79 mg/L, with a standard deviation of
     align: (center, left, center, center, center),
     inset: (x: 6pt, y: 4pt),
     stroke: none,
-    fill: (x, y) => if y < 2 { palette.colors.tint } else if calc.even(y) { palette.canvas.surfaces },
+    fill: (x, y) => if y < 2 { palette.canvas.inline } else if calc.even(y) { palette.canvas.surfaces },
     table.hline(stroke: 1pt + palette.neutrals.line),
     table.header(
       table.cell(colspan: 2)[*Sample and treatment*],

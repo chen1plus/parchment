@@ -8,7 +8,7 @@
     surfaces: rgb("#faf9f5"), // ivory
     inline: rgb("#f0eee6"), // inline-code-bg
   ),
-  // Brand accent, its tints, and the warm warning accent
+  // Brand accent
   colors: (
     ink: rgb("#1B365D"), // brand: headings, links, accents
     tag: rgb("#e4ecf5"), // tag-bg
@@ -22,21 +22,6 @@
     border: rgb("#e8e6dc"), // primary rules and borders
     line: rgb("#d8d5c8"), // strongest hairline
   ),
-)
-
-// Colors for code blocks: surfaces and ink come from the palette above,
-// while the syntax hues stay here. All syntax colors keep at least 4.5:1
-// contrast against `code-palette.background`.
-#let code-palette = (
-  background: palette.canvas.surfaces,
-  border: palette.neutrals.border,
-  ink: palette.neutrals.black,
-  muted: palette.neutrals.stone, // comments
-  keyword: palette.colors.ink, // brand navy
-  string: rgb("#8b4513"), // warm brown
-  constant: rgb("#7a5a00"), // muted ochre
-  function: rgb("#2d5a8a"), // brand-light
-  type: rgb("#2f5d44"), // pine green
 )
 
 #let fonts = (
@@ -61,62 +46,6 @@
   h2: 13pt,
   body: 12pt,
   footer: 9pt,
-)
-
-// TextMate theme (plist) for codly syntax highlighting. Beyond the basic
-// token types, these rules cover markup tags/attributes, decorators,
-// language variables, markup, and support classes/constants. Plain
-// identifiers keep the foreground color.
-#let kami-syntax(foreground, comment, keyword, string-color, constant, function-color, type-color) = {
-  let rule(scope, color) = (
-    "<dict><key>scope</key><string>"
-      + scope
-      + "</string><key>settings</key><dict><key>foreground</key><string>"
-      + color.to-hex()
-      + "</string></dict></dict>"
-  )
-  bytes(
-    "<?xml version=\"1.0\"?><plist version=\"1.0\"><dict><key>settings</key><array>"
-      + "<dict><key>settings</key><dict><key>foreground</key><string>"
-      + foreground.to-hex()
-      + "</string></dict></dict>"
-      + rule("comment, markup.quote", comment)
-      + rule(
-        "keyword, storage, variable.language, meta.preprocessor, entity.name.tag, "
-          + "punctuation.definition.tag, markup.heading, markup.list",
-        keyword,
-      )
-      + rule(
-        "string, markup.raw, markup.link.url, markup.underline.link, invalid",
-        string-color,
-      )
-      + rule(
-        "constant, support.constant, variable.other.constant, variable.constant, " + "entity.other.attribute-name",
-        constant,
-      )
-      + rule(
-        "entity.name.function, support.function, meta.function.decorator, "
-          + "meta.decorator, meta.annotation, variable.function, markup.link",
-        function-color,
-      )
-      + rule(
-        "entity.name.type, entity.name.class, support.type, support.class, "
-          + "entity.name.section, entity.name.namespace",
-        type-color,
-      )
-      + "</array></dict></plist>",
-  )
-}
-
-// TextMate theme built from code-palette for codly syntax highlighting.
-#let code-theme = kami-syntax(
-  code-palette.ink,
-  code-palette.muted,
-  code-palette.keyword,
-  code-palette.string,
-  code-palette.constant,
-  code-palette.function,
-  code-palette.type,
 )
 
 #let jotting(
@@ -191,17 +120,15 @@
     text(fill: palette.neutrals.dark, it),
   )
 
-  // Code blocks: ivory surface with muted Kami syntax colors
-  set raw(theme: code-theme)
+  // Code blocks: ivory surface with codly's one-light syntax theme
   show: codly.theme(
     "one-light",
-    foreground: code-palette.ink,
-    muted: code-palette.muted,
-    fill: code-palette.background,
-    accent: code-palette.keyword,
-    stroke: 0.5pt + code-palette.border,
+    foreground: palette.neutrals.black,
+    muted: palette.neutrals.stone,
+    fill: palette.canvas.surfaces,
+    accent: palette.colors.ink,
+    stroke: 0.5pt + palette.neutrals.border,
     radius: 2pt,
-    syntax: code-theme,
   )
   show: codly.set_(lang-position: none, number-enabled: false)
   show: codly.set_(leading: .2em, padding: (bottom: .3em, top: .2em, x: .4em))
