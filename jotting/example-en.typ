@@ -7,7 +7,7 @@
 
 #show: jotting.with(
   title: [Determination of Trace Iron in Groundwater by 1,10-Phenanthroline Spectrophotometry: Calibration, Interference, and Uncertainty],
-  author: [Ya-Cen Lin　B12502045],
+  author: [Ya-Cen Lin],
   date: [November 8, 2026],
   lang: "en",
   pg-num: false, // off by default; the Chinese example turns this on
@@ -37,6 +37,8 @@ Establish a calibration curve for the Fe(II)–1,10-phenanthroline complex, dete
 
 = Theory
 
+This experiment uses spectrophotometry for quantitative analysis. The following sections first relate absorbance to concentration and then describe the chemical conditions required for colour development.
+
 == Beer–Lambert law
 
 In an acetate buffer at pH 3.5–4.5, Fe(II) forms an orange-red complex with 1,10-phenanthroline (phen) that absorbs maximally at $lambda_(max) = 510$ nm. The absorbance $A$ is related to the concentration $c$ by the Beer–Lambert law:
@@ -59,7 +61,11 @@ Reduction and colour development take place in the same volumetric flask, which 
 
 = Reagents and instruments
 
+The reagents and instruments used in the experiment are listed below. Unless noted otherwise, all solutions are prepared with deionized water.
+
 == Reagents
+
+The following reagents are used.
 
 - Iron standard solution, 1000 mg/L (FeCl₃ in 0.1 M HCl), diluted to a 100 mg/L working solution before use
   - Dilute with 0.2% HNO₃ to limit adsorption of iron on glass
@@ -71,6 +77,8 @@ Reduction and colour development take place in the same volumetric flask, which 
 
 == Instruments
 
+The apparatus used to prepare solutions and measure absorbance is listed below.
+
 - Double-beam spectrophotometer (1 nm bandwidth)
 - Six 1.0 cm quartz cuvettes
 - 50 mL Class A volumetric flasks and 0.45 μm cellulose acetate filters
@@ -78,7 +86,11 @@ Reduction and colour development take place in the same volumetric flask, which 
 
 = Method
 
+The procedure consists of calibration, sample preparation, and measurement. Standards and samples are developed in the same batch so that differences in reagent age and standing time do not bias the results.
+
 == Calibration standards
+
+The calibration curve is built from six concentration levels covering 0 to 8 mg/L, prepared as follows.
 
 + Pipette 0, 0.5, 1.0, 2.0, 3.0, and 4.0 mL of the working solution into 50 mL volumetric flasks, corresponding to 0–8 mg/L.
 + Add 1 mL hydroxylamine hydrochloride, 2 mL phenanthroline, and 5 mL buffer in that order, then make up to the mark with deionized water and mix.
@@ -87,6 +99,8 @@ Reduction and colour development take place in the same volumetric flask, which 
 + Zero the instrument with the reagent blank and read the absorbance at 510 nm; measure each standard in triplicate and average.
 
 == Sample preparation
+
+Each sample is filtered and diluted before measurement, and a separate portion is spiked for the recovery test, as follows.
 
 + Filter the sample through a 0.45 μm membrane and discard the first 10 mL#footnote[The first filtrate may leach organic matter from the membrane and contains rinse water from the sampling bottle and tubing.].
 + Dilute 25 mL of the filtrate to 50 mL (twofold) and develop the colour in the same way, in triplicate.
@@ -110,6 +124,8 @@ Reduction and colour development take place in the same volumetric flask, which 
 ) <fig:workflow>
 
 = Results
+
+The results are presented in the order they were obtained: absorption spectra, calibration curve, sample measurements, and spike recovery. Each value is the mean of three replicate measurements.
 
 == Absorption spectrum
 
@@ -214,6 +230,8 @@ The limit of detection, estimated as 3.3 $sigma / S$ ($sigma$ is the blank stand
 
 = Discussion
 
+This section examines calibration quality and the sources of error, then compares the result with literature values and the drinking-water guideline.
+
 == Calibration quality
 
 The slope of $0.2012 space "L mg"^(-1) space "cm"^(-1)$ corresponds to a molar absorptivity of
@@ -240,6 +258,8 @@ The iron concentration of 3.79 mg/L is about 13 times the 0.3 mg/L drinking-wate
 The calibration is linear from 0 to 8 mg/L ($R^2 = 0.9999$) with a detection limit of 0.03 mg/L. The groundwater contains $3.8 plus.minus 0.1$ mg/L iron, about 13 times the drinking-water guideline; the spike recovery is 100.5%, so matrix interference is negligible. If used as a drinking-water source, it should first be aerated, oxidized, and filtered.
 
 = References
+
+The references cited in this report are listed below.
 
 + APHA, AWWA, WEF. *Standard Methods for the Examination of Water and Wastewater*, 24th ed., 2023, Method 3500-Fe B.
 + Chen, J.-L., and Huang, Y.-C. “An improved 1,10-phenanthroline method for iron in groundwater.” *Environmental Analytical Chemistry*, 42(3), 2021, 217–228.
@@ -278,7 +298,7 @@ typst compile example-en.typ
 
 #show: jotting.with(
   title: [Report title],
-  author: [Aaron Chen　B11234567],
+  author: [Aaron Chen],
   date: [November 8, 2026],
   lang: "en",      // switches leading and spacing
   pg-num: true,    // centered page numbers, off by default
