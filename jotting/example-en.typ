@@ -135,21 +135,18 @@ where $c$ is in mg/L. The fitted line and the residuals are shown in @fig:calib:
     inset: (x: 6pt, y: 4pt),
     stroke: none,
     fill: (x, y) => if y == 0 { palette.canvas.inline } else if calc.even(y) { palette.canvas.surfaces },
-    table.hline(stroke: 1pt + palette.neutrals.line),
+    table.hline(stroke: 1pt + palette.neutrals.border),
     table.header(
-      [*Concentration $c$ (mg/L)*],
-      [*Mean absorbance $A$*],
-      [*Standard deviation*],
-      [*Relative standard deviation (%)*],
+      [*Concentration $c$ (mg/L)*], [*Mean absorbance $A$*], [*Standard deviation*], [*Relative standard deviation (%)*]
     ),
-    table.hline(stroke: 0.5pt + palette.neutrals.line),
+    table.hline(stroke: 0.5pt + palette.neutrals.border),
     [0], [0.002], [0.000], [0.0],
     [1.0], [0.203], [0.001], [0.5],
     [2.0], [0.405], [0.001], [0.2],
     [4.0], [0.809], [0.002], [0.2],
     [6.0], [1.210], [0.002], [0.2],
     [8.0], [1.611], [0.003], [0.2],
-    table.hline(stroke: 1pt + palette.neutrals.line),
+    table.hline(stroke: 1pt + palette.neutrals.border),
   ),
   caption: [Absorbance of the iron standards ($lambda = 510$ nm, $b = 1.0$ cm, $n = 3$).],
   kind: table,
@@ -188,23 +185,17 @@ Multiplying by the dilution factor gives 3.79 mg/L, with a standard deviation of
     inset: (x: 6pt, y: 4pt),
     stroke: none,
     fill: (x, y) => if y < 2 { palette.canvas.inline } else if calc.even(y) { palette.canvas.surfaces },
-    table.hline(stroke: 1pt + palette.neutrals.line),
+    table.hline(stroke: 1pt + palette.neutrals.border),
     table.header(
       table.cell(colspan: 2)[*Sample and treatment*],
       table.cell(colspan: 3)[*Measurement ($n = 3$)*],
     ),
-    table.header(
-      [*ID*],
-      [*Treatment*],
-      [*Dilution*],
-      [*Absorbance $A$*],
-      [*Concentration $c$ (mg/L)*],
-    ),
-    table.hline(stroke: 0.5pt + palette.neutrals.line),
+    table.header([*ID*], [*Treatment*], [*Dilution*], [*Absorbance $A$*], [*Concentration $c$ (mg/L)*]),
+    table.hline(stroke: 0.5pt + palette.neutrals.border),
     [S-01], [Filtered (0.45 μm), unspiked], [2×], [$0.384 plus.minus 0.006$], [$3.79 plus.minus 0.06$],
     [S-02], [Unfiltered, settled for 30 min], [2×], [$0.391 plus.minus 0.011$], [$3.86 plus.minus 0.11$],
     [S-03], [Filtered, spiked with 2.00 mg/L], [2×], [$0.586 plus.minus 0.007$], [$5.80 plus.minus 0.07$],
-    table.hline(stroke: 1pt + palette.neutrals.line),
+    table.hline(stroke: 1pt + palette.neutrals.border),
   ),
   caption: [Measurements of the groundwater samples and the spike recovery test.],
   kind: table,
@@ -214,8 +205,10 @@ Multiplying by the dilution factor gives 3.79 mg/L, with a standard deviation of
 
 The spike recovery is calculated with @eq:recovery, where $c_"spiked"$, $c_"sample"$, and $c_"added"$ are the concentrations of the spiked sample, the original sample, and the spike:
 
-$ "Recovery" &= (c_"spiked" - c_"sample") / c_"added" times 100% \
-  &= (5.80 - 3.79) / 2.00 times 100% = 100.5% $ <eq:recovery>
+$
+  "Recovery" & = (c_"spiked" - c_"sample") / c_"added" times 100% \
+             & = (5.80 - 3.79) / 2.00 times 100% = 100.5%
+$ <eq:recovery>
 
 The limit of detection, estimated as 3.3 $sigma / S$ ($sigma$ is the blank standard deviation, 0.002, and $S$ is the slope in @eq:fit, 0.2012), is 0.03 mg/L, well below the 0.3 mg/L drinking-water guideline.
 

@@ -135,21 +135,16 @@ $ A = 0.2012 c + 0.0025, quad R^2 = 0.9999 $ <eq:fit>
     inset: (x: 6pt, y: 4pt),
     stroke: none,
     fill: (x, y) => if y == 0 { palette.canvas.inline } else if calc.even(y) { palette.canvas.surfaces },
-    table.hline(stroke: 1pt + palette.neutrals.line),
-    table.header(
-      [*濃度 $c$（mg/L）*],
-      [*平均吸光度 $A$*],
-      [*標準差*],
-      [*相對標準差（%）*],
-    ),
-    table.hline(stroke: 0.5pt + palette.neutrals.line),
+    table.hline(stroke: 1pt + palette.neutrals.border),
+    table.header([*濃度 $c$（mg/L）*], [*平均吸光度 $A$*], [*標準差*], [*相對標準差（%）*]),
+    table.hline(stroke: 0.5pt + palette.neutrals.border),
     [0], [0.002], [0.000], [0.0],
     [1.0], [0.203], [0.001], [0.5],
     [2.0], [0.405], [0.001], [0.2],
     [4.0], [0.809], [0.002], [0.2],
     [6.0], [1.210], [0.002], [0.2],
     [8.0], [1.611], [0.003], [0.2],
-    table.hline(stroke: 1pt + palette.neutrals.line),
+    table.hline(stroke: 1pt + palette.neutrals.border),
   ),
   caption: [鐵標準溶液之吸光度（$lambda = 510$ nm，$b = 1.0$ cm，$n = 3$）。],
   kind: table,
@@ -188,23 +183,17 @@ $ c_"樣品" = (0.384 - 0.0025) / 0.2012 = 1.90 "mg/L", $
     inset: (x: 6pt, y: 4pt),
     stroke: none,
     fill: (x, y) => if y < 2 { palette.canvas.inline } else if calc.even(y) { palette.canvas.surfaces },
-    table.hline(stroke: 1pt + palette.neutrals.line),
+    table.hline(stroke: 1pt + palette.neutrals.border),
     table.header(
       table.cell(colspan: 2)[*樣品與前處理*],
       table.cell(colspan: 3)[*測量結果（$n = 3$）*],
     ),
-    table.header(
-      [*編號*],
-      [*處理方式*],
-      [*稀釋倍率*],
-      [*吸光度 $A$*],
-      [*濃度 $c$（mg/L）*],
-    ),
-    table.hline(stroke: 0.5pt + palette.neutrals.line),
+    table.header([*編號*], [*處理方式*], [*稀釋倍率*], [*吸光度 $A$*], [*濃度 $c$（mg/L）*]),
+    table.hline(stroke: 0.5pt + palette.neutrals.border),
     [S-01], [0.45 μm 過濾，未加標], [2×], [$0.384 plus.minus 0.006$], [$3.79 plus.minus 0.06$],
     [S-02], [未過濾，靜置 30 分鐘], [2×], [$0.391 plus.minus 0.011$], [$3.86 plus.minus 0.11$],
     [S-03], [0.45 μm 過濾，加標 2.00 mg/L], [2×], [$0.586 plus.minus 0.007$], [$5.80 plus.minus 0.07$],
-    table.hline(stroke: 1pt + palette.neutrals.line),
+    table.hline(stroke: 1pt + palette.neutrals.border),
   ),
   caption: [地下水樣品之測量結果與加標回收試驗。],
   kind: table,
@@ -214,8 +203,10 @@ $ c_"樣品" = (0.384 - 0.0025) / 0.2012 = 1.90 "mg/L", $
 
 加標回收率以@eq:recovery 計算，其中 $c_"加標"$、$c_"原樣"$ 與 $c_"添加"$ 分別為加標樣品、原樣品與添加量之濃度：
 
-$ "回收率" &= (c_"加標" - c_"原樣") / c_"添加" times 100% \
-  &= (5.80 - 3.79) / 2.00 times 100% = 100.5% $ <eq:recovery>
+$
+  "回收率" & = (c_"加標" - c_"原樣") / c_"添加" times 100% \
+           & = (5.80 - 3.79) / 2.00 times 100% = 100.5%
+$ <eq:recovery>
 
 檢出極限以 3.3 $sigma / S$ 估算（$sigma$ 為空白標準差 0.002，$S$ 為@eq:fit 的斜率 0.2012），得 0.03 mg/L，遠低於飲用水水質標準 0.3 mg/L。
 
